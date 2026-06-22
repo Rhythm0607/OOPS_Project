@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Backend Admin</title>
+		<style>
+			body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#0b0f14;color:#e5e7eb}
+			.container{max-width:980px;margin:0 auto;padding:20px}
+			.card{background:#0c121b;border:1px solid #1f2937;border-radius:12px;padding:16px;margin-bottom:12px}
+			.h{margin:0 0 10px 0}
+			.btn{appearance:none;border:0;background:#3b82f6;color:#fff;padding:8px 12px;border-radius:8px;cursor:pointer}
+			.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+			.code{white-space:pre-wrap;background:#0f172a;padding:10px;border-radius:8px;border:1px solid #1f2937}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<h1>Backend Admin</h1>
+			<div class="card">
+				<h3 class="h">Health</h3>
+				<button class="btn" onclick="checkHealth()">Check Health</button>
+				<pre id="health" class="code"></pre>
+			</div>
+			<div class="grid">
+				<div class="card">
+					<h3 class="h">Items</h3>
+					<button class="btn" onclick="listItems()">List Items</button>
+					<pre id="items" class="code"></pre>
+				</div>
+				<div class="card">
+					<h3 class="h">Create Sample Item</h3>
+					<button class="btn" onclick="createItem()">Create</button>
+					<pre id="itemsCreate" class="code"></pre>
+				</div>
+				<div class="card">
+					<h3 class="h">Orders</h3>
+					<button class="btn" onclick="createOrder()">Create Sample Order</button>
+					<pre id="orders" class="code"></pre>
+				</div>
+			</div>
+			<p>API Docs: <a href="/docs" target="_blank" rel="noreferrer">/docs</a></p>
+		</div>
+		<script>
+		async function checkHealth(){
+			const r = await fetch('/health');
+			document.getElementById('health').textContent = JSON.stringify(await r.json(), null, 2);
+		}
+		async function listItems(){
+			const r = await fetch('/api/items');
+			document.getElementById('items').textContent = JSON.stringify(await r.json(), null, 2);
+		}
+		async function createItem(){
+			const r = await fetch('/api/items', { method: 'POST', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ title:'Sample', category:'general', price: 9.99, stockQty: 10 }) });
+			document.getElementById('itemsCreate').textContent = JSON.stringify(await r.json(), null, 2);
+		}
+		async function createOrder(){
+			const r = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ lines:[{ itemId:'1', qty:1, unitPrice:9.99 }], payment:{ method:'cod', status:'pending' } }) });
+			document.getElementById('orders').textContent = JSON.stringify(await r.json(), null, 2);
+		}
+		</script>
+	</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Admin Dashboard</title>
+		<link rel="stylesheet" href="./styles.css" />
+	</head>
+	<body>
+		<header class="nav">
+			<div class="inner">
+				<div class="brand">OOPS Admin</div>
+				<nav>
+					<a href="/docs" target="_blank">API Docs</a>
+					<a href="/health" target="_blank">Health</a>
+				</nav>
+			</div>
+		</header>
+		<main class="container">
+			<div class="tabs">
+				<button class="tab active" data-tab="health">Health</button>
+				<button class="tab" data-tab="items">Items</button>
+				<button class="tab" data-tab="orders">Orders</button>
+				<button class="tab" data-tab="users">Users</button>
+			</div>
+
+			<section id="tab-health" class="panel">
+				<div class="row">
+					<button class="btn" onclick="checkHealth()">Check Health</button>
+				</div>
+				<pre id="out-health" class="code"></pre>
+			</section>
+
+			<section id="tab-items" class="panel hidden">
+				<div class="row">
+					<button class="btn" onclick="listItems()">Refresh</button>
+				</div>
+				<div class="grid" id="items-list"></div>
+				<div class="panel" style="margin-top:12px;">
+					<h3>Create / Update Item</h3>
+					<div class="form-grid">
+						<div class="field"><input id="i-id" placeholder="id (for update/delete)" /></div>
+						<div class="field"><input id="i-title" placeholder="title" /></div>
+						<div class="field"><input id="i-category" placeholder="category" /></div>
+						<div class="field"><input id="i-price" placeholder="price" type="number" /></div>
+						<div class="field"><input id="i-stock" placeholder="stockQty" type="number" /></div>
+					</div>
+					<div class="row">
+						<button class="btn" onclick="createItem()">Create</button>
+						<button class="btn secondary" onclick="updateItem()">Update</button>
+						<button class="btn danger" onclick="deleteItem()">Delete</button>
+					</div>
+					<pre id="out-items" class="code"></pre>
+				</div>
+			</section>
+
+			<section id="tab-orders" class="panel hidden">
+				<div class="row">
+					<button class="btn" onclick="listOrders()">Refresh</button>
+				</div>
+				<div id="orders-list" class="grid"></div>
+				<div class="panel" style="margin-top:12px;">
+					<h3>Create Sample Order</h3>
+					<button class="btn" onclick="createSampleOrder()">Create</button>
+					<pre id="out-orders" class="code"></pre>
+				</div>
+			</section>
+
+			<section id="tab-users" class="panel hidden">
+				<div class="row">
+					<button class="btn" onclick="listUsers()">Refresh</button>
+				</div>
+				<div id="users-list" class="grid"></div>
+				<div class="panel" style="margin-top:12px;">
+					<h3>Add User</h3>
+					<div class="form-grid">
+						<div class="field"><input id="u-name" placeholder="name" /></div>
+						<div class="field"><input id="u-phone" placeholder="phone" /></div>
+					</div>
+					<div class="row">
+						<button class="btn" onclick="addUser()">Add</button>
+					</div>
+					<pre id="out-users" class="code"></pre>
+				</div>
+			</section>
+		</main>
+		<script src="./script.js"></script>
+	</body>
+</html>
